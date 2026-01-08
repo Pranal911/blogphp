@@ -11,8 +11,8 @@ exit;
 }
 $catId = $_GET['id'];
 $selectQuery = "SELECT * FROM categories WHERE category_id='$catId'";
-$result=mysqli_query($conn,$selectQuery);
-    $category = mysqli_fetch_assoc($result);
+$results=mysqli_query($conn,$selectQuery);
+    $category = mysqli_fetch_assoc($results);
 
 
 if(isset($_POST['Save'])){

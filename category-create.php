@@ -12,18 +12,31 @@ exit;
 if(isset($_POST['Save'])){
     $name = $_POST["name"];
     $slug = $_POST["slug"];
+    $image= $_FILES['image'];
 
-    if(empty($name) && empty($slug)){
-        $message = "Please enter name and slug";
+if (empty($name) || empty($slug) || $_FILES['image']['error'] == 4) {
+        $message = "All Fields Required";
         $messageType = 'danger';
-    }else{
-        $sql = "INSERT INTO categories(name,slug) VALUES ('$name', '$slug')";
-        if($conn->query($sql) == TRUE){
-          $message = "Category Created Sucessfully";
-          $messageType = 'success';
-        }else{
-        echo "Error: .$conn->error";
-        }        
+    } else {
+        // Image upload handling
+        $imageName = time() . "_" . basename($_FILES['image']['name']);
+        $target_dir = "uploads/category/";
+        $target_file = $target_dir . $imageName;
+
+        if (move_uploaded_file($_FILES['image']['tmp_name'], $target_file)) {
+            $sql = "INSERT INTO categories (name,slug, image)
+                    VALUES ('$name', '$slug', '$imageName')";
+        } else {
+            $message = "Image upload failed";
+            $messageType = "error";
+        }
+        if ($conn->query($sql) == TRUE) {
+            $message = "Category created Sucessfully";
+
+            $messageType = 'success';
+        } else {
+            echo "error: .$conn->error";
+        }
     }
 }
 
@@ -49,7 +62,7 @@ if(isset($_POST['Save'])){
             </div> <?php } ?>
                 <div class="card">
                 <div class="card-body">
-                <form action="category-create.php" method="post">
+                <form action="category-create.php" method="post" enctype="multipart/form-data">
                 <div class="mb-3">
                     <label for="name">Name</label>
                     <input type="text" class="form-control" name="name" placeholder="Category Name">
