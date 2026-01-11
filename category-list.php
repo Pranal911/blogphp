@@ -55,7 +55,7 @@
                         <td><?= $category['name'] ?></td>
                         <td><?= $category['slug'] ?></td>
                         <td>
-                            <a href="category-edit.php?id=<?=$category['category_id']?>" class="btn btn-primary btn-sm">Edit</a>
+                            <a href="category-edit.php?category_id=<?=$category['category_id']?>" class="btn btn-primary btn-sm">Edit</a>
                             <a href="category-delete.php?category_id=<?=$category['category_id']?>" class="btn btn-danger btn-sm">Delete</a>                        </td>
                     </tr>
                     <?php } } ?>
