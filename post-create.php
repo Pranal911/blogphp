@@ -43,7 +43,6 @@ if (isset($_POST['save'])) {
             $messageType = "danger";
         } else {
 
-            //IMAGE UPLOAD
             $imageName = time() . "_" . basename($image['name']);
             $targetDir = "uploads/post/";
             $targetFile = $targetDir . $imageName;

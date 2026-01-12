@@ -24,8 +24,9 @@
         <a href="register.php" class="btn btn-primary me-3">Register</a>
         <a href="login.php" class="btn btn-outline-primary me-2">Login</a>
         <?php } else {?>
+            <a href="dashboard.php" class="btn btn-primary me-4"> Dashboard </a>
 
-            <a href="logout.php" class="btn btn-danger"> Logout </a>
+            <a href="logout.php" class="ml-4 btn btn-danger"> Logout </a>
             <?php }?>
       </div>
     </div>
