@@ -28,16 +28,7 @@ include 'include/navbar.php';
 ?>
 <div class="container my-5">
   <div class="row">
-    <div class="col-lg-3">
-      <ul class="list-group">
-      <a href="dashboard.php" class="list-group-item"> Dashboard</a>
-      <a class="list-group-item list-group-action" href="categories.php">Categories</a>
-      <a class="list-group-item list-group-action" href="post.php">Post</a>
-      <a class="list-group-item list-group-action" href="comments.php">Comments</a>
-      <a class="list-group-item list-group-action active" href="user-list.php">Users</a>
-      <a class="list-group-item list-group-action" href="logout.php">Logout</a>
-      </ul>
-    </div>
+<?php include 'include/sidebar.php'; ?>
     <div class="col-lg-9">
   <table class="table">
   <thead>
